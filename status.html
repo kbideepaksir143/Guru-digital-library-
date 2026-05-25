@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Check Status</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+/* HEADER */
+header{
+display:flex;
+justify-content:space-between;
+padding:20px 50px;
+background:#020617;
+}
+
+.logo{
+font-size:24px;
+font-weight:600;
+color:#38bdf8;
+}
+
+nav a{
+margin-left:20px;
+text-decoration:none;
+color:white;
+}
+
+/* MAIN */
+.container{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+min-height:90vh;
+padding:20px;
+}
+
+.box{
+background:#1e293b;
+padding:40px;
+border-radius:20px;
+width:100%;
+max-width:500px;
+box-shadow:0 0 25px rgba(0,0,0,0.6);
+text-align:center;
+}
+
+.box h1{
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+margin-bottom:15px;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#22c55e;
+border:none;
+border-radius:10px;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+/* RESULT */
+.result{
+margin-top:20px;
+text-align:left;
+background:#020617;
+padding:20px;
+border-radius:15px;
+display:none;
+}
+
+.result p{
+margin:8px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">📚 Guru Digital Library</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="admission.html">Admission</a>
+</nav>
+</header>
+
+<div class="container">
+
+<div class="box">
+
+<h1>Check Your Status</h1>
+
+<input type="text" id="mobile" placeholder="Enter Mobile Number">
+
+<button onclick="checkStatus()">Check Status</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function checkStatus(){
+
+let mobile = document.getElementById("mobile").value;
+
+if(mobile==""){
+alert("Enter Mobile Number");
+return;
+}
+
+fetch("https://script.google.com/macros/s/AKfycbz2tNg7xtdBEOSFxHniPn61DiP4NPuiHumhPQwH4g-4OjwKM6cNy3e2CALqZTor2-aR/exec?mobile="+mobile)
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").innerHTML = `
+
+<p><b>Name:</b> ${data.name}</p>
+<p><b>Seat No:</b> ${data.seat}</p>
+<p><b>Admission Date:</b> ${data.admission}</p>
+<p><b>Last Fee Paid:</b> ${data.lastpaid}</p>
+<p><b>Next Due Date:</b> ${data.nextdue}</p>
+<p><b>Total Paid:</b> ₹${data.total}</p>
+<p><b>Pending:</b> ₹${data.pending}</p>
+<p><b>Status:</b> ${data.status}</p>
+
+`;
+
+})
+.catch(()=>{
+
+alert("❌ Record Not Found");
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

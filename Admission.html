@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>New Admission</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+/* HEADER */
+header{
+display:flex;
+justify-content:space-between;
+padding:20px 50px;
+background:#020617;
+}
+
+.logo{
+font-size:24px;
+font-weight:600;
+color:#38bdf8;
+}
+
+nav a{
+margin-left:20px;
+text-decoration:none;
+color:white;
+}
+
+/* FORM SECTION */
+.container{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:90vh;
+padding:20px;
+}
+
+.form-box{
+background:#1e293b;
+padding:40px;
+border-radius:20px;
+width:100%;
+max-width:500px;
+box-shadow:0 0 25px rgba(0,0,0,0.6);
+}
+
+.form-box h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+input, select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#38bdf8;
+border:none;
+border-radius:10px;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+background:#0ea5e9;
+}
+
+.success{
+text-align:center;
+margin-top:15px;
+color:#22c55e;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">📚 Guru Digital Library</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="status.html">Check Status</a>
+</nav>
+</header>
+
+<div class="container">
+
+<div class="form-box">
+
+<h1>New Admission Form</h1>
+
+<form id="admissionForm">
+
+<input name="name" type="text" placeholder="Full Name" required>
+
+<input name="father" type="text" placeholder="Father Name" required>
+
+<input name="mobile" type="number" placeholder="Mobile Number" required>
+
+<input name="address" type="text" placeholder="Address" required>
+
+<select name="seat" required>
+<option value="">Select Seat Number</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
+<option>11</option>
+<option>12</option>
+<option>13</option>
+<option>14</option>
+<option>15</option>
+<option>16</option>
+<option>17</option>
+<option>18</option>
+<option>19</option>
+<option>20</option>
+<option>21</option>
+<option>22</option>
+<option>23</option>
+</select>
+
+<input name="date" type="date" required>
+
+<input name="fees" type="number" placeholder="Monthly Fees" required>
+
+<button type="submit">Submit Admission</button>
+
+</form>
+
+<div class="success" id="msg"></div>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("admissionForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let form = document.getElementById("admissionForm");
+let msg = document.getElementById("msg");
+
+fetch("https://script.google.com/macros/s/AKfycbz2tNg7xtdBEOSFxHniPn61DiP4NPuiHumhPQwH4g-4OjwKM6cNy3e2CALqZTor2-aR/exec",{
+method:"POST",
+body:new FormData(form)
+})
+.then(res=>res.text())
+.then(data=>{
+msg.innerHTML="✅ Admission Successful";
+form.reset();
+})
+.catch(()=>{
+msg.innerHTML="❌ Error! Try Again";
+});
+
+});
+
+</script>
+
+</body>
+</html>

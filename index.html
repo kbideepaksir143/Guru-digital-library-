@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Guru Digital Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+/* HEADER */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+background:#020617;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-size:26px;
+font-weight:700;
+color:#38bdf8;
+}
+
+nav a{
+margin-left:25px;
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+/* HERO */
+.hero{
+height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:linear-gradient(to right,#020617,#0f172a);
+}
+
+.hero h1{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.hero span{
+color:#38bdf8;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:30px;
+opacity:0.8;
+}
+
+.btns{
+display:flex;
+gap:20px;
+}
+
+.btn{
+padding:15px 30px;
+border-radius:10px;
+text-decoration:none;
+font-size:18px;
+font-weight:600;
+transition:0.3s;
+}
+
+.btn1{
+background:#38bdf8;
+color:black;
+}
+
+.btn1:hover{
+background:#0ea5e9;
+}
+
+.btn2{
+background:#22c55e;
+color:white;
+}
+
+.btn2:hover{
+background:#16a34a;
+}
+
+/* INFO CARDS */
+.info{
+display:flex;
+justify-content:center;
+gap:30px;
+padding:60px 20px;
+flex-wrap:wrap;
+}
+
+.card{
+background:#1e293b;
+padding:30px;
+border-radius:20px;
+width:250px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h2{
+margin-bottom:10px;
+color:#38bdf8;
+}
+
+/* FEATURES */
+.features{
+padding:60px 20px;
+text-align:center;
+}
+
+.features h2{
+font-size:40px;
+margin-bottom:30px;
+}
+
+.features p{
+max-width:700px;
+margin:auto;
+opacity:0.8;
+}
+
+/* FOOTER */
+footer{
+background:#020617;
+padding:30px;
+text-align:center;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">📚 Guru Digital Library</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="admission.html">Admission</a>
+<a href="status.html">Check Status</a>
+</nav>
+</header>
+
+<section class="hero">
+
+<h1>Welcome to <span>Guru Digital Library</span></h1>
+
+<p>Best Silent Study Environment • 24 Hours Open • Limited Seats</p>
+
+<div class="btns">
+<a href="admission.html" class="btn btn1">New Admission</a>
+<a href="status.html" class="btn btn2">Check Status</a>
+</div>
+
+</section>
+
+<section class="info">
+
+<div class="card">
+<h2>Total Seats</h2>
+<p>23</p>
+</div>
+
+<div class="card">
+<h2>Available Seats</h2>
+<p id="seats">Loading...</p>
+</div>
+
+<div class="card">
+<h2>Timing</h2>
+<p>24×7 Open</p>
+</div>
+
+</section>
+
+<section class="features">
+
+<h2>Why Choose Us?</h2>
+
+<p>
+Fully silent environment, CCTV security, comfortable seating,
+power backup, high-speed WiFi and disciplined study zone.
+</p>
+
+</section>
+
+<footer>
+
+<h3>Guru Digital Library</h3>
+
+<p>📞 Contact: 9369666347</p>
+
+</footer>
+
+<script>
+
+// 👉 बाद में यहाँ Apps Script लगाना है
+fetch("https://script.google.com/macros/s/AKfycbz2tNg7xtdBEOSFxHniPn61DiP4NPuiHumhPQwH4g-4OjwKM6cNy3e2CALqZTor2-aR/exec")
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("seats").innerText = data.available;
+})
+.catch(()=>{
+document.getElementById("seats").innerText="23";
+});
+
+</script>
+
+</body>
+</html>
